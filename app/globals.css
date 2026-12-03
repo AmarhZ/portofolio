@@ -757,11 +757,11 @@ html.js:not(.rv-fail) .gg li { opacity: 0; translate: -10px 0; }
 html.js:not(.rv-fail) .orn-term.is-in .gg li { opacity: 1; translate: 0 0; transition: opacity 0.5s ease calc(var(--r) * 160ms + 200ms), translate 0.5s var(--ease) calc(var(--r) * 160ms + 200ms); }
 
 /* Angka ringkas */
-.stats { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
-.stats li { background: var(--paper); border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 2px; border: 1.5px solid transparent; transition: translate 0.25s ease, border-color 0.25s ease; }
-.stats li:hover { translate: 0 -4px; border-color: var(--olive); }
-.stats b { font: 700 clamp(36px, 5vw, 52px)/1 var(--head); letter-spacing: -1.5px; color: var(--deep); font-variant-numeric: tabular-nums; }
-.stats span { font: 500 14px var(--mono); color: var(--olive-dark); }
+.hstats { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+.hstats li { background: var(--paper); border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 2px; border: 1.5px solid transparent; transition: translate 0.25s ease, border-color 0.25s ease; }
+.hstats li:hover { translate: 0 -4px; border-color: var(--olive); }
+.hstats b { font: 700 clamp(36px, 5vw, 52px)/1 var(--head); letter-spacing: -1.5px; color: var(--deep); font-variant-numeric: tabular-nums; }
+.hstats span { font: 500 14px var(--mono); color: var(--olive-dark); }
 
 /* Sertifikat: kartu trofi */
 .orn-ach { position: relative; overflow: hidden; background: var(--surf); color: var(--ink); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 8px; justify-content: center; min-height: 190px; }
@@ -807,7 +807,7 @@ html.js:not(.rv-fail) .orn-term.is-in .gg li { opacity: 1; translate: 0 0; trans
   .hchip { font-size: 12px; padding: 6px 10px; }
   .hchip-a { left: -4px; } .hchip-b { right: -4px; }
   .orn-plane { display: none; }
-  .stats { grid-template-columns: repeat(2, 1fr); }
+  .hstats { grid-template-columns: repeat(2, 1fr); }
   .orn-ach { min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -818,3 +818,23 @@ html[data-theme='dark'] .band-grid::before { opacity: 0.35; }
 html[data-theme='dark'] #about::after, html[data-theme='dark'] #education::after, html[data-theme='dark'] #experience::after, html[data-theme='dark'] #projects::after, html[data-theme='dark'] #certificates::after, html[data-theme='dark'] #contact::after { opacity: 0.3; }
 html[data-theme='dark'] .hchip { background: #2c3319; color: #e2d4b9; }
 #projects .fl-c { display: none; }
+
+/* Layar pembuka: logo </> berputar masuk lalu terbang ke posisi badge di hero */
+.splash { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; }
+html:not(.js) .splash { display: none; }
+.splash-bg { position: absolute; inset: 0; background: var(--paper); }
+.splash-logo {
+  position: relative; width: 96px; height: 96px; border-radius: 50%; background: var(--deep); color: var(--clay);
+  display: flex; align-items: center; justify-content: center; font: 700 27px var(--mono);
+  box-shadow: 0 16px 34px -14px rgba(48, 54, 14, 0.6); animation: splash-in 0.7s var(--ease) both; will-change: transform;
+}
+.splash-logo::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--olive); animation: splash-ring 1.2s ease-out 0.4s infinite; }
+.splash-bar { position: absolute; left: 50%; top: calc(50% + 82px); width: 120px; height: 3px; margin-left: -60px; border-radius: 3px; background: color-mix(in srgb, var(--olive) 30%, transparent); overflow: hidden; }
+.splash-bar::after { content: ''; display: block; height: 100%; background: var(--olive); transform-origin: left; animation: splash-load 1.4s cubic-bezier(.4, 0, .2, 1) both; }
+@keyframes splash-in { from { transform: scale(0.4) rotate(-120deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes splash-ring { from { transform: scale(1); opacity: 0.7; } to { transform: scale(1.7); opacity: 0; } }
+@keyframes splash-load { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes splash-gone { to { opacity: 0; visibility: hidden; } }
+.splash { animation: splash-gone 0.3s linear 4s forwards; }
+body:has(.splash) .orn-badge { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .splash { display: none; } body:has(.splash) .orn-badge { visibility: visible; } }

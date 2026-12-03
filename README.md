@@ -134,3 +134,8 @@ Semua hiasan murni CSS/SVG tanpa library tambahan:
 Ringan: animasi berulang (`.anim`) otomatis dijeda saat section tidak terlihat, hanya memakai transform/opacity, dan dimatikan oleh pengaturan "kurangi gerakan" di perangkat. Tidak ada perubahan database.
 
 Mau mematikan sebagian? Hapus `<Floaters ... />` di komponen section terkait, atau `<GitLog />` / `<Trophy />` / `<Stats />`.
+
+## Layar pembuka & perbaikan dashboard (v9)
+
+- `components/site/Splash.tsx`: logo `</>` tampil 1,4 detik dengan bar loading, lalu terbang 0,6 detik ke badge di hero (total 2 detik). Tampil sekali per kunjungan, dilewati bila perangkat memakai "kurangi gerakan". Di HP, bila badge belum terlihat, logo memudar saja. Untuk menghapus: hapus `<Splash />` di `HomePage.tsx`.
+- Dashboard admin: kartu "Projects" kini terbaca (angka dan label). Penyebabnya bentrok nama kelas `.stats` dengan angka ringkas di halaman publik; yang publik diganti `.hstats`.

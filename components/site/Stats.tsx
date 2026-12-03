@@ -40,7 +40,7 @@ export default function Stats({ items }: { items: Stat[] }) {
   const shown = items.filter((s) => s.n > 0);
   if (shown.length === 0) return null;
   return (
-    <ul className="stats" ref={ref} data-stagger>
+    <ul className="hstats" ref={ref} data-stagger>
       {shown.map((s) => (
         <li key={s.label}>
           <b data-n={s.n}>{s.n}</b>

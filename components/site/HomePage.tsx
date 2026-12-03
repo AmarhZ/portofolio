@@ -12,6 +12,7 @@ import ResumeSection from './ResumeSection';
 import ContactSection from './ContactSection';
 import Footer from './Footer';
 import RevealOnScroll from './RevealOnScroll';
+import Splash from './Splash';
 import { siteUrl } from '@/lib/site';
 import { withSlugs } from '@/lib/projects';
 
@@ -37,6 +38,7 @@ export default async function HomePage({ lang }: { lang: Lang }) {
       <a className="skip" href="#home">
         {t.skip}
       </a>
+      <Splash />
       <RevealOnScroll />
       <Header name={profile.full_name} lang={lang} altHref={homePath(otherLang(lang))} />
       <main>
