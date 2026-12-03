@@ -1,11 +1,15 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { dict, type Lang } from '@/lib/i18n';
+import LangSwitch from './LangSwitch';
+import ThemeToggle from './ThemeToggle';
 
 const links = ['home', 'about', 'education', 'experience', 'projects', 'certificates', 'resume'];
 const sectionIds = [...links, 'contact'];
 
-export default function Header({ name }: { name: string }) {
+export default function Header({ name, lang, altHref }: { name: string; lang: Lang; altHref: string }) {
+  const t = dict[lang];
   const first = name.split(' ')[0].toLowerCase();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -25,7 +29,7 @@ export default function Header({ name }: { name: string }) {
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
-    update();
+    raf = requestAnimationFrame(update);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => {
@@ -68,7 +72,7 @@ export default function Header({ name }: { name: string }) {
         <a href="#home" className="logo" onClick={close}>
           {first}.
         </a>
-        <nav id="site-nav" className={open ? 'nav open' : 'nav'} aria-label="Navigasi utama">
+        <nav id="site-nav" className={open ? 'nav open' : 'nav'} aria-label={t.navLabel}>
           {links.map((l, i) => (
             <a
               key={l}
@@ -85,13 +89,17 @@ export default function Header({ name }: { name: string }) {
             contact
           </a>
         </nav>
-        <a className="btn btn-deep btn-sm header-cta" href="#contact">
-          contact
-        </a>
+        <div className="header-right">
+          <LangSwitch lang={lang} href={altHref} />
+          <ThemeToggle lang={lang} />
+          <a className="btn btn-deep btn-sm header-cta" href="#contact">
+            contact
+          </a>
+        </div>
         <button
           type="button"
           className="burger"
-          aria-label={open ? 'Tutup menu' : 'Buka menu'}
+          aria-label={open ? t.menuClose : t.menuOpen}
           aria-expanded={open}
           aria-controls="site-nav"
           onClick={() => setOpen((o) => !o)}

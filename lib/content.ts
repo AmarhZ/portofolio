@@ -1,7 +1,8 @@
 import { createClient, hasSupabase } from './supabase/server';
-import { defaults } from './defaults';
+import { fallback } from './defaults';
 import type { Content } from './types';
 import { withSlugs } from './projects';
+import { localizeContent, type Lang } from './i18n';
 
 // Buang nilai null supaya tidak menimpa nilai default.
 function clean<T extends object>(base: T, incoming: Partial<T> | null | undefined): T {
@@ -13,8 +14,8 @@ function clean<T extends object>(base: T, incoming: Partial<T> | null | undefine
   return out as T;
 }
 
-export async function getContent(): Promise<Content> {
-  if (!hasSupabase()) return defaults;
+async function loadContent(): Promise<Content> {
+  if (!hasSupabase()) return fallback;
   try {
     const sb = await createClient();
     const [p, e, x, pr, c, s] = await Promise.all([
@@ -26,21 +27,28 @@ export async function getContent(): Promise<Content> {
       sb.from('site_settings').select('*').eq('id', 1).maybeSingle(),
     ]);
     return {
-      profile: clean(defaults.profile, p.data),
+      profile: clean(fallback.profile, p.data),
       education: e.data ?? [],
       experience: x.data ?? [],
       projects: pr.data ?? [],
       certificates: c.data ?? [],
-      settings: clean(defaults.settings, s.data),
+      settings: clean(fallback.settings, s.data),
     };
   } catch {
-    return defaults;
+    return fallback;
   }
 }
 
+// Konten untuk satu bahasa. Slug project dihitung dari judul asli (Indonesia) sebelum
+// diterjemahkan, sehingga alamat halaman sama di kedua bahasa.
+export async function getContent(lang: Lang = 'id'): Promise<Content> {
+  const c = await loadContent();
+  return localizeContent({ ...c, projects: withSlugs(c.projects) }, lang);
+}
+
 // Satu project beserta project sebelum/sesudahnya (untuk navigasi di halaman detail).
-export async function getProjectBySlug(slug: string) {
-  const content = await getContent();
+export async function getProjectBySlug(slug: string, lang: Lang = 'id') {
+  const content = await getContent(lang);
   const list = withSlugs(content.projects);
   const i = list.findIndex((p) => p.slug === slug);
   return {

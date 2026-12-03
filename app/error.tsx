@@ -1,6 +1,11 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
+import { dict, homePath } from '@/lib/i18n';
+
 export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  const lang = usePathname()?.startsWith('/en') ? 'en' : 'id';
+  const t = dict[lang];
   return (
     <main className="nf">
       <div className="nf-term" aria-hidden="true">
@@ -12,20 +17,20 @@ export default function ErrorPage({ reset }: { error: Error & { digest?: string 
         <p>
           <span className="tk">$</span> npm run page
         </p>
-        <p>Error: sesuatu tidak berjalan semestinya</p>
+        <p>{t.errCmd}</p>
         <p>
           <span className="tk">$</span>
           <span className="cursor cursor-light" />
         </p>
       </div>
-      <h1>Terjadi kesalahan</h1>
-      <p className="nf-text">Maaf, ada yang tidak beres di sisi kami. Coba muat ulang halaman ini.</p>
+      <h1>{t.errTitle}</h1>
+      <p className="nf-text">{t.errText}</p>
       <div className="btn-row" style={{ justifyContent: 'center' }}>
         <button type="button" className="btn btn-deep" onClick={reset}>
-          Coba lagi
+          {t.retry}
         </button>
-        <a className="btn btn-line" href="/">
-          Ke beranda
+        <a className="btn btn-line" href={homePath(lang)}>
+          {t.toHome}
         </a>
       </div>
     </main>

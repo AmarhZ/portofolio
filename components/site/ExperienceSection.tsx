@@ -1,13 +1,14 @@
 import type { Experience } from '@/lib/types';
 import SectionTitle from './SectionTitle';
+import { dict, type Lang } from '@/lib/i18n';
 
-export default function ExperienceSection({ items }: { items: Experience[] }) {
+export default function ExperienceSection({ items, lang }: { items: Experience[]; lang: Lang }) {
   return (
     <section id="experience" className="band">
       <div className="container section">
         <SectionTitle title="experience" hint="// work history" />
         {items.length === 0 ? (
-          <p className="empty">Belum ada data pengalaman.</p>
+          <p className="empty">{dict[lang].emptyExperience}</p>
         ) : (
           <div className="stack" data-stagger>
             {items.map((x) => (

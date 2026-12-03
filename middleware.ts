@@ -5,6 +5,13 @@ type CookieToSet = { name: string; value: string; options: CookieOptions };
 
 // Menyegarkan sesi login dan melindungi semua halaman /admin (kecuali /admin/login).
 export async function middleware(request: NextRequest) {
+  // Halaman berbahasa Inggris (/en...): hanya menandai bahasa untuk <html lang>; tanpa pengecekan login.
+  if (!request.nextUrl.pathname.startsWith('/admin')) {
+    const headers = new Headers(request.headers);
+    headers.set('x-lang', 'en');
+    return NextResponse.next({ request: { headers } });
+  }
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return NextResponse.next({ request });
@@ -50,5 +57,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*'],
+  matcher: ['/admin/:path*', '/en', '/en/:path*'],
 };

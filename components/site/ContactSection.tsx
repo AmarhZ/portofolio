@@ -1,6 +1,9 @@
 import type { Profile } from '@/lib/types';
 import SectionTitle from './SectionTitle';
 import ContactForm from './ContactForm';
+import CopyEmail from './CopyEmail';
+import { dict, type Lang } from '@/lib/i18n';
+import { waLink } from '@/lib/contact';
 
 function Row({ icon, label, href }: { icon: React.ReactNode; label: string; href: string }) {
   return (
@@ -13,9 +16,11 @@ function Row({ icon, label, href }: { icon: React.ReactNode; label: string; href
   );
 }
 
-const stroke = { fill: 'none', stroke: '#E2D4B9', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+const stroke = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
 
-export default function ContactSection({ profile }: { profile: Profile }) {
+export default function ContactSection({ profile, lang }: { profile: Profile; lang: Lang }) {
+  const t = dict[lang];
+  const wa = waLink(profile.whatsapp, t.waText(profile.full_name.split(' ')[0]));
   const clean = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
   const link = (u: string) => (u.startsWith('http') ? u : `https://${u}`);
   return (
@@ -23,7 +28,21 @@ export default function ContactSection({ profile }: { profile: Profile }) {
       <div className="container section contact-grid">
         <div className="contact-info">
           <SectionTitle title="contact" hint="// say hello()" />
-          <p className="contact-lead" data-reveal>Tertarik bekerja sama, atau ada lowongan magang? Kirim pesan, saya akan membalas secepatnya.</p>
+          <p className="contact-lead" data-reveal>{t.contactLead}</p>
+          {(wa || profile.email) && (
+            <div className="btn-row contact-actions" data-reveal>
+              {wa && (
+                <a className="btn btn-deep" href={wa} target="_blank" rel="noopener noreferrer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z" />
+                    <path d="M9 8.5c.2 2.6 2.9 5.3 5.5 5.5l1.5-1.4-2-1.2-.9.7c-.8-.3-1.8-1.3-2.1-2.1l.7-.9-1.2-2z" />
+                  </svg>
+                  {t.chatWhatsapp}
+                </a>
+              )}
+              {profile.email && <CopyEmail email={profile.email} lang={lang} />}
+            </div>
+          )}
           <ul className="contact-list" data-stagger>
             {profile.email && (
               <Row
@@ -65,7 +84,7 @@ export default function ContactSection({ profile }: { profile: Profile }) {
             )}
           </ul>
         </div>
-        <ContactForm />
+        <ContactForm lang={lang} />
       </div>
     </section>
   );

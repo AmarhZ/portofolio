@@ -1,9 +1,20 @@
 import Link from 'next/link';
+import { headers } from 'next/headers';
 import type { Metadata } from 'next';
+import { dict, homePath, isLang } from '@/lib/i18n';
 
-export const metadata: Metadata = { title: 'Halaman tidak ditemukan' };
+async function currentLang() {
+  const v = (await headers()).get('x-lang');
+  return isLang(v) ? v : 'id';
+}
 
-export default function NotFound() {
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: dict[await currentLang()].nfTitle };
+}
+
+export default async function NotFound() {
+  const lang = await currentLang();
+  const t = dict[lang];
   return (
     <main className="nf">
       <div className="nf-term" aria-hidden="true">
@@ -13,18 +24,18 @@ export default function NotFound() {
           <span />
         </div>
         <p>
-          <span className="tk">$</span> cd /halaman-ini
+          <span className="tk">$</span> cd /{lang === 'en' ? 'this-page' : 'halaman-ini'}
         </p>
-        <p>bash: cd: halaman tidak ditemukan (404)</p>
+        <p>{t.nfCmd}</p>
         <p>
           <span className="tk">$</span>
           <span className="cursor cursor-light" />
         </p>
       </div>
-      <h1>Halaman tidak ditemukan</h1>
-      <p className="nf-text">Alamat yang kamu buka tidak ada atau sudah dipindahkan.</p>
-      <Link className="btn btn-deep" href="/">
-        Kembali ke beranda
+      <h1>{t.nfTitle}</h1>
+      <p className="nf-text">{t.nfText}</p>
+      <Link className="btn btn-deep" href={homePath(lang)}>
+        {t.nfHome}
       </Link>
     </main>
   );

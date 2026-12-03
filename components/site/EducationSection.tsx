@@ -1,12 +1,13 @@
 import type { Education } from '@/lib/types';
 import SectionTitle from './SectionTitle';
+import { dict, type Lang } from '@/lib/i18n';
 
-export default function EducationSection({ items }: { items: Education[] }) {
+export default function EducationSection({ items, lang }: { items: Education[]; lang: Lang }) {
   return (
     <section id="education" className="container section">
       <SectionTitle title="education" hint="// git log --school" />
       {items.length === 0 ? (
-        <p className="empty">Belum ada data pendidikan.</p>
+        <p className="empty">{dict[lang].emptyEducation}</p>
       ) : (
         <div className="timeline" data-stagger>
           {items.map((e, i) => (

@@ -1,6 +1,9 @@
 import type { Profile } from '@/lib/types';
+import SmartImage from './SmartImage';
+import { dict, type Lang } from '@/lib/i18n';
 
-export default function Hero({ profile }: { profile: Profile }) {
+export default function Hero({ profile, lang }: { profile: Profile; lang: Lang }) {
+  const t = dict[lang];
   const first = profile.full_name.split(' ')[0];
   return (
     <section id="home" className="container hero">
@@ -8,11 +11,11 @@ export default function Hero({ profile }: { profile: Profile }) {
         {profile.open_to_work && (
           <div className="pill">
             <span className="pill-dot" />
-            Terbuka untuk magang &amp; pekerjaan
+            {t.openToWork}
           </div>
         )}
         <p className="prompt">
-          &gt; Halo, dunia. Saya<span className="cursor" />
+          &gt; {t.hello}<span className="cursor" />
         </p>
         <h1 className="hero-name">
           {profile.full_name.split(' ').slice(0, -1).join(' ')}{' '}
@@ -23,17 +26,19 @@ export default function Hero({ profile }: { profile: Profile }) {
         {profile.summary && <p className="hero-lead">{profile.summary}</p>}
         <div className="btn-row">
           <a className="btn btn-deep" href="#projects">
-            Lihat project
+            {t.viewProjects}
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </a>
+          {profile.resume_url && (
           <a className="btn btn-line" href="#resume">
-            Unduh CV
+            {t.downloadCv}
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
             </svg>
           </a>
+          )}
         </div>
       </div>
 
@@ -63,8 +68,7 @@ export default function Hero({ profile }: { profile: Profile }) {
             <div>{'};'}</div>
           </div>
           <div className="hero-photo">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={profile.avatar_url || '/images/profile.png'} alt={`Foto ${profile.full_name}`} />
+            <SmartImage src={profile.avatar_url || '/images/profile.png'} alt={t.photoOf(profile.full_name)} sizes="(max-width: 900px) 340px, 420px" priority />
           </div>
         </div>
       </div>

@@ -10,6 +10,15 @@ const securityHeaders = [
 const nextConfig = {
   eslint: { ignoreDuringBuilds: true },
   poweredByHeader: false,
+  // Judul dan deskripsi selalu ada di <head> sejak byte pertama (bukan dikirim belakangan), supaya
+  // semua pembaca halaman, termasuk alat audit SEO, langsung menemukannya.
+  htmlLimitedBots: /.*/,
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    // Gambar yang diunggah lewat dashboard selalu memakai nama file baru, jadi aman di-cache lama.
+    minimumCacheTTL: 60 * 60 * 24 * 30,
+    remotePatterns: [{ protocol: 'https', hostname: '*.supabase.co', pathname: '/storage/v1/object/public/**' }],
+  },
   experimental: {
     // Halaman yang baru saja dibuka disimpan di browser, jadi bolak-balik antar menu
     // admin terasa instan. Cache otomatis dibuang setelah simpan/hapus data.

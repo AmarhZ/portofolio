@@ -14,6 +14,14 @@ export type Profile = {
   github: string;
   instagram: string;
   open_to_work: boolean;
+  // Kolom baru (supabase/i18n-contact.sql). Opsional agar aman bila SQL belum dijalankan.
+  whatsapp?: string;
+  profession_en?: string;
+  tagline_en?: string;
+  summary_en?: string;
+  bio_title_en?: string;
+  bio_en?: string;
+  interests_en?: string[];
 };
 
 export type Education = {
@@ -24,6 +32,8 @@ export type Education = {
   end_year: string;
   description: string;
   sort_order: number;
+  major_en?: string;
+  description_en?: string;
 };
 
 export type Experience = {
@@ -35,6 +45,8 @@ export type Experience = {
   end_date: string;
   responsibilities: string;
   sort_order: number;
+  position_en?: string;
+  responsibilities_en?: string;
 };
 
 export type Project = {
@@ -53,6 +65,10 @@ export type Project = {
   details?: string;
   role?: string;
   year?: string;
+  title_en?: string;
+  description_en?: string;
+  details_en?: string;
+  role_en?: string;
 };
 
 export type Certificate = {
@@ -77,6 +93,9 @@ export type SiteSettings = {
   site_title: string;
   meta_description: string;
   footer_text: string;
+  site_title_en?: string;
+  meta_description_en?: string;
+  footer_text_en?: string;
 };
 
 export type Content = {

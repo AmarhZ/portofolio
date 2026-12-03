@@ -1,7 +1,9 @@
 import type { Profile } from '@/lib/types';
 import SectionTitle from './SectionTitle';
+import { dict, type Lang } from '@/lib/i18n';
 
-export default function About({ profile }: { profile: Profile }) {
+export default function About({ profile, lang }: { profile: Profile; lang: Lang }) {
+  const t = dict[lang];
   return (
     <section id="about" className="band band-dots">
       <div className="container section">
@@ -12,8 +14,9 @@ export default function About({ profile }: { profile: Profile }) {
             {profile.bio && <p className="about-body">{profile.bio}</p>}
           </div>
           <div className="about-cards" data-stagger>
+            {profile.skills.length > 0 && (
             <div className="panel">
-              <h3>Keahlian</h3>
+              <h3>{t.skills}</h3>
               <div className="chips">
                 {profile.skills.map((s) => (
                   <span className="chip" key={s}>
@@ -22,14 +25,17 @@ export default function About({ profile }: { profile: Profile }) {
                 ))}
               </div>
             </div>
+            )}
+            {profile.interests.length > 0 && (
             <div className="panel">
-              <h3>Minat</h3>
+              <h3>{t.interests}</h3>
               <ul className="dot-list">
                 {profile.interests.map((s) => (
                   <li key={s}>{s}</li>
                 ))}
               </ul>
             </div>
+            )}
           </div>
         </div>
       </div>

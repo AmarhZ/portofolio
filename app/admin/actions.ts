@@ -11,8 +11,13 @@ type Result = { error?: string };
 
 // Kolom baru (mis. slug) belum ada → arahkan ke SQL yang perlu dijalankan.
 function friendly(message: string) {
-  if (/column|schema cache/i.test(message) && /(slug|details|role|year)/i.test(message)) {
-    return 'Kolom baru belum ada di database. Jalankan supabase/projects-detail.sql di Supabase → SQL Editor, lalu coba simpan lagi.';
+  if (/column|schema cache/i.test(message)) {
+    if (/_en\b|whatsapp/i.test(message)) {
+      return 'Kolom baru belum ada di database. Jalankan supabase/i18n-contact.sql di Supabase → SQL Editor, lalu coba simpan lagi.';
+    }
+    if (/(slug|details|role|year)/i.test(message)) {
+      return 'Kolom baru belum ada di database. Jalankan supabase/projects-detail.sql di Supabase → SQL Editor, lalu coba simpan lagi.';
+    }
   }
   if (/projects_slug_key|duplicate key/i.test(message)) return 'Alamat halaman (slug) sudah dipakai project lain.';
   return message;
@@ -36,7 +41,11 @@ function sanitize(payload: Record<string, unknown>) {
 
 function refresh(table: string) {
   revalidatePath('/');
-  if (table === 'projects') revalidatePath('/projects/[slug]', 'page');
+  revalidatePath('/en');
+  if (table === 'projects') {
+    revalidatePath('/projects/[slug]', 'page');
+    revalidatePath('/en/projects/[slug]', 'page');
+  }
   revalidatePath('/admin', 'layout');
   revalidatePath(`/admin/${table}`);
 }
@@ -64,7 +73,7 @@ export async function saveSingleton(table: string, payload: Record<string, unkno
   if (!SINGLE_TABLES.includes(table)) return { error: 'Tabel tidak dikenal.' };
   const sb = await authed();
   const { error } = await sb.from(table).upsert({ ...sanitize(payload), id: 1 });
-  if (error) return { error: error.message };
+  if (error) return { error: friendly(error.message) };
   refresh(table === 'profile' ? 'profile' : 'settings');
   return {};
 }

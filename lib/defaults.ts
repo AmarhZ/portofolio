@@ -92,3 +92,34 @@ export const defaults: Content = {
     footer_text: '',
   },
 };
+
+// Cadangan untuk PRODUKSI bila database tidak terjangkau (mis. proyek Supabase sedang dijeda).
+// Hanya berisi data nyata (nama, profesi, foto): tanpa teks contoh, supaya pengunjung
+// tidak pernah melihat "Nama Project 1" dan sejenisnya.
+export const blank: Content = {
+  profile: {
+    full_name: defaults.profile.full_name,
+    profession: defaults.profile.profession,
+    tagline: '',
+    summary: '',
+    avatar_url: defaults.profile.avatar_url,
+    bio_title: '',
+    bio: '',
+    skills: [],
+    interests: [],
+    resume_url: '',
+    email: '',
+    linkedin: '',
+    github: '',
+    instagram: '',
+    open_to_work: false,
+  },
+  education: [],
+  experience: [],
+  projects: [],
+  certificates: [],
+  settings: defaults.settings,
+};
+
+// Contoh lengkap hanya muncul saat development lokal tanpa Supabase.
+export const fallback: Content = process.env.NODE_ENV === 'production' ? blank : defaults;

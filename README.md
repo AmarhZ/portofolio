@@ -103,3 +103,20 @@ Saat ada pesan dari form kontak, email pemberitahuan dikirim lewat [Resend](http
 3. Redeploy.
 
 Tanpa domain sendiri, Resend hanya mau mengirim ke email yang dipakai mendaftar akun Resend, jadi daftarkan dengan email yang sama dengan `NOTIFY_EMAIL_TO`. Tombol Reply di email langsung membalas pengirim pesan. Jika dua variabel pertama kosong, fitur ini dilewati. Batas 60 pesan/jam dari `security.sql` juga membatasi jumlah email.
+
+## Performa & gambar
+
+- **Gambar otomatis dioptimalkan.** Foto profil dan gambar project dari folder `public` atau Supabase Storage disajikan dalam format AVIF/WebP dengan ukuran sesuai layar. Foto profil bawaan turun dari 135 KB menjadi sekitar 8 KB di ponsel. Gambar dari link situs lain tetap tampil, tapi tidak dioptimalkan.
+- **Gambar dikecilkan saat diunggah dari dashboard.** PNG/JPG/WebP otomatis diubah ke WebP dengan sisi terpanjang maksimal 1600 px. GIF dan PDF tidak diubah. Batas file sebelum dikompres 25 MB dan setelahnya 10 MB.
+- **Font disajikan dari server sendiri** (paket `@fontsource-variable/*`), tidak lagi memuat dari Google Fonts, sehingga tidak ada permintaan yang menghambat tampilan awal.
+- **Cadangan saat database tidak terjangkau.** Di produksi, bila Supabase tidak bisa dihubungi (mis. proyek sedang dijeda), website menampilkan nama, profesi, dan foto saja, tanpa teks contoh. Teks contoh lengkap hanya muncul di development lokal tanpa Supabase.
+- Hasil Lighthouse (mobile, build lokal): Performance 97–98, Accessibility 100, Best Practices 100, SEO 100. Angka di website yang sudah online bisa berbeda karena jaringan dan data asli, jadi ukur ulang di pagespeed.web.dev setelah deploy.
+
+## Bahasa Inggris, tema gelap, dan tombol kontak
+
+**Jalankan sekali** `supabase/i18n-contact.sql` di Supabase → SQL Editor (aman diulang, tidak mengubah data yang ada). Sebelum dijalankan, menyimpan profil/project dari admin akan menampilkan pesan yang mengarah ke skrip ini.
+
+- **Versi bahasa Inggris** tersedia di `/en` (dan `/en/projects/alamat-project`). Tombol **ID | EN** di header berpindah ke halaman yang setara. Teks antarmuka sudah diterjemahkan. Untuk isi dari dashboard, ada kolom **(English)** di Manage Profile, Education, Experience, Projects, dan Website Settings. **Kolom English boleh kosong:** website otomatis memakai teks Indonesia. Pilihan seperti jenis pengalaman ("Magang" → Internship), kategori project ("Lainnya" → Other), dan bulan pada tanggal ("Agu 2025" → Aug 2025, "Sekarang" → Present) diterjemahkan otomatis. Alamat project (slug) sama di kedua bahasa. Mesin pencari diberi tahu lewat hreflang dan sitemap.
+- **Tema gelap/terang:** tombol bulan/matahari di header. Pertama kali membuka, tema mengikuti pengaturan perangkat pengunjung; setelah memilih, pilihannya diingat di browser itu. Halaman `/admin` selalu terang.
+- **Tombol WhatsApp:** isi **Nomor WhatsApp** di Manage Profile (format bebas: `08123456789` atau `+628123456789`). Tombol "Chat via WhatsApp" membuka obrolan dengan pesan pembuka siap kirim. Kosongkan untuk menyembunyikan tombol.
+- **Tombol Salin email** muncul bila email profil diisi.
