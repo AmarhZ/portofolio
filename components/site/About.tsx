@@ -1,11 +1,14 @@
 import type { Profile } from '@/lib/types';
 import SectionTitle from './SectionTitle';
+import Floaters from './Floaters';
+import Stats, { type Stat } from './Stats';
 import { dict, type Lang } from '@/lib/i18n';
 
-export default function About({ profile, lang }: { profile: Profile; lang: Lang }) {
+export default function About({ profile, lang, stats = [] }: { profile: Profile; lang: Lang; stats?: Stat[] }) {
   const t = dict[lang];
   return (
     <section id="about" className="band band-dots">
+      <Floaters kind="about" />
       <div className="container section">
         <SectionTitle title="about" hint="// who am i" />
         <div className="about-grid">
@@ -38,6 +41,7 @@ export default function About({ profile, lang }: { profile: Profile; lang: Lang 
             )}
           </div>
         </div>
+        <Stats items={stats} />
       </div>
     </section>
   );

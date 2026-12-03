@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { ProjectWithSlug } from '@/lib/projects';
 import SectionTitle from './SectionTitle';
+import Floaters from './Floaters';
 import SmartImage from './SmartImage';
 import { dict, projectPath, type Lang } from '@/lib/i18n';
 
@@ -19,7 +20,9 @@ export default function ProjectsSection({ items, lang }: { items: ProjectWithSlu
   const shown = items.filter((p) => filter === ALL || p.category === filter);
 
   return (
-    <section id="projects" className="container section">
+    <section id="projects" className="proj-wrap">
+      <Floaters kind="projects" />
+      <div className="container section">
       <div className="section-head">
         <SectionTitle title="projects" hint="// ls ./projects" />
         <div role="group" aria-label={t.filterLabel} className="filters">
@@ -79,6 +82,7 @@ export default function ProjectsSection({ items, lang }: { items: ProjectWithSlu
           ))}
         </div>
       )}
+      </div>
     </section>
   );
 }

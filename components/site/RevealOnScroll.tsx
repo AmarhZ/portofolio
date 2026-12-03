@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 
 // Memunculkan elemen [data-reveal] dan anak dari [data-stagger] saat masuk layar.
 // Elemen yang muncul bersamaan diberi jeda bertahap (--i) supaya terasa berurutan.
+// Tambahan: animasi hiasan yang berulang (.anim) hanya berjalan saat section-nya terlihat.
 export default function RevealOnScroll() {
   useEffect(() => {
     const root = document.documentElement;
@@ -29,7 +30,17 @@ export default function RevealOnScroll() {
       { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
     );
     targets.forEach((t) => io.observe(t));
-    return () => io.disconnect();
+
+    const live = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.classList.toggle('live', e.isIntersecting)),
+      { rootMargin: '80px 0px' }
+    );
+    document.querySelectorAll('main > section, .footer').forEach((s) => live.observe(s));
+
+    return () => {
+      io.disconnect();
+      live.disconnect();
+    };
   }, []);
 
   return null;

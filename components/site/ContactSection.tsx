@@ -1,5 +1,6 @@
 import type { Profile } from '@/lib/types';
 import SectionTitle from './SectionTitle';
+import Floaters from './Floaters';
 import ContactForm from './ContactForm';
 import CopyEmail from './CopyEmail';
 import { dict, type Lang } from '@/lib/i18n';
@@ -25,6 +26,7 @@ export default function ContactSection({ profile, lang }: { profile: Profile; la
   const link = (u: string) => (u.startsWith('http') ? u : `https://${u}`);
   return (
     <section id="contact" className="band band-dots">
+      <Floaters kind="contact" />
       <div className="container section contact-grid">
         <div className="contact-info">
           <SectionTitle title="contact" hint="// say hello()" />
@@ -83,6 +85,12 @@ export default function ContactSection({ profile, lang }: { profile: Profile; la
               />
             )}
           </ul>
+          <div className="orn-plane" aria-hidden="true">
+            <svg viewBox="0 0 240 90" width="240" height="90" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path className="plane-trail" d="M4 80c40 6 70-40 110-34s50-26 84-34" strokeDasharray="3 8" />
+              <g className="plane anim"><path d="M206 8l28 6-20 14-4 14-6-10-12-4z" /><path d="M234 14l-26 18" /></g>
+            </svg>
+          </div>
         </div>
         <ContactForm lang={lang} />
       </div>

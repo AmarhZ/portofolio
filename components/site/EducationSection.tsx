@@ -1,14 +1,19 @@
 import type { Education } from '@/lib/types';
 import SectionTitle from './SectionTitle';
+import Floaters from './Floaters';
+import GitLog from './GitLog';
 import { dict, type Lang } from '@/lib/i18n';
 
 export default function EducationSection({ items, lang }: { items: Education[]; lang: Lang }) {
   return (
-    <section id="education" className="container section">
+    <section id="education" className="edu-wrap">
+      <Floaters kind="education" />
+      <div className="container section">
       <SectionTitle title="education" hint="// git log --school" />
       {items.length === 0 ? (
         <p className="empty">{dict[lang].emptyEducation}</p>
       ) : (
+        <div className="edu-grid">
         <div className="timeline" data-stagger>
           {items.map((e, i) => (
             <div className="tl-item" key={e.id}>
@@ -22,7 +27,10 @@ export default function EducationSection({ items, lang }: { items: Education[]; 
             </div>
           ))}
         </div>
+        <GitLog items={items} />
+        </div>
       )}
+      </div>
     </section>
   );
 }

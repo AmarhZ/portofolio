@@ -1,10 +1,13 @@
 import type { Certificate } from '@/lib/types';
 import SectionTitle from './SectionTitle';
+import Floaters from './Floaters';
+import Trophy from './Trophy';
 import { dict, type Lang } from '@/lib/i18n';
 
 export default function CertificatesSection({ items, lang }: { items: Certificate[]; lang: Lang }) {
   return (
-    <section id="certificates" className="band">
+    <section id="certificates" className="band band-grid">
+      <Floaters kind="certificates" />
       <div className="container section">
         <SectionTitle title="certificates" hint="// credentials[]" />
         {items.length === 0 ? (
@@ -28,6 +31,7 @@ export default function CertificatesSection({ items, lang }: { items: Certificat
                 )}
               </article>
             ))}
+            {items.length <= 4 && <Trophy count={items.length} lang={lang} />}
           </div>
         )}
       </div>

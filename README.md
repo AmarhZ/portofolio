@@ -120,3 +120,17 @@ Tanpa domain sendiri, Resend hanya mau mengirim ke email yang dipakai mendaftar 
 - **Tema gelap/terang:** tombol bulan/matahari di header. Pertama kali membuka, tema mengikuti pengaturan perangkat pengunjung; setelah memilih, pilihannya diingat di browser itu. Halaman `/admin` selalu terang.
 - **Tombol WhatsApp:** isi **Nomor WhatsApp** di Manage Profile (format bebas: `08123456789` atau `+628123456789`). Tombol "Chat via WhatsApp" membuka obrolan dengan pesan pembuka siap kirim. Kosongkan untuk menyembunyikan tombol.
 - **Tombol Salin email** muncul bila email profil diisi.
+
+## Hiasan & animasi (v8)
+
+Semua hiasan murni CSS/SVG tanpa library tambahan:
+
+- Angka besar bergaris (01–06) di pojok tiap section, pola grid halus, dan chip kode melayang (`components/site/Floaters.tsx`).
+- Education: terminal `git log` dari data pendidikanmu (`GitLog.tsx`). Certificates: kartu "achievement unlocked" (`Trophy.tsx`, tampil bila sertifikat ≤ 4).
+- About: deretan angka (project, pengalaman, pendidikan, sertifikat) dengan hitung naik; yang bernilai 0 otomatis disembunyikan (`Stats.tsx`).
+- Hero: chip melayang di sekitar foto. Contact: pesawat kertas. Footer: teks raksasa bergaris yang berjalan.
+- Kartu project: kilau saat hover.
+
+Ringan: animasi berulang (`.anim`) otomatis dijeda saat section tidak terlihat, hanya memakai transform/opacity, dan dimatikan oleh pengaturan "kurangi gerakan" di perangkat. Tidak ada perubahan database.
+
+Mau mematikan sebagian? Hapus `<Floaters ... />` di komponen section terkait, atau `<GitLog />` / `<Trophy />` / `<Stats />`.

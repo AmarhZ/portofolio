@@ -42,7 +42,16 @@ export default async function HomePage({ lang }: { lang: Lang }) {
       <main>
         <Hero profile={profile} lang={lang} />
         <TechStrip />
-        <About profile={profile} lang={lang} />
+        <About
+          profile={profile}
+          lang={lang}
+          stats={[
+            { n: projects.length, label: lang === 'en' ? 'projects' : 'project' },
+            { n: experience.length, label: lang === 'en' ? 'experience' : 'pengalaman' },
+            { n: education.length, label: lang === 'en' ? 'education' : 'pendidikan' },
+            { n: certificates.length, label: lang === 'en' ? 'certificates' : 'sertifikat' },
+          ]}
+        />
         <EducationSection items={education} lang={lang} />
         <ExperienceSection items={experience} lang={lang} />
         <ProjectsSection items={withSlugs(projects)} lang={lang} />

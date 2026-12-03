@@ -1,10 +1,12 @@
 import type { Experience } from '@/lib/types';
 import SectionTitle from './SectionTitle';
+import Floaters from './Floaters';
 import { dict, type Lang } from '@/lib/i18n';
 
 export default function ExperienceSection({ items, lang }: { items: Experience[]; lang: Lang }) {
   return (
-    <section id="experience" className="band">
+    <section id="experience" className="band band-grid">
+      <Floaters kind="experience" />
       <div className="container section">
         <SectionTitle title="experience" hint="// work history" />
         {items.length === 0 ? (

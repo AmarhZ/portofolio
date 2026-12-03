@@ -47,6 +47,9 @@ export default function Hero({ profile, lang }: { profile: Profile; lang: Lang }
           <div className="orn-blob" aria-hidden="true" />
           <div className="orn-dots" aria-hidden="true" />
           <div className="orn-ring" aria-hidden="true" />
+          <span className="hchip hchip-a anim" aria-hidden="true">git</span>
+          <span className="hchip hchip-b anim" aria-hidden="true">npm</span>
+          <span className="hchip hchip-c anim" aria-hidden="true">{'{ }'}</span>
           <div className="orn-badge" aria-hidden="true">
             &lt;/&gt;
           </div>
